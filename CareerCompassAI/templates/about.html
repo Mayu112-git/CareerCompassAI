@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}About - Career Compass AI{% endblock %}
+{% block page_title %}About{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-card">
+    <h4><i class="bi bi-compass"></i> About Career Compass AI</h4>
+    <p>
+        Career Compass AI is a student career-guidance web application built as an MCA final-year project.
+        It helps students discover the right career path by analyzing their skills, academic background,
+        and interests using a weighted AI recommendation engine.
+    </p>
+
+    <h5 class="mt-4">Key Features</h5>
+    <ul>
+        <li>Secure login &amp; registration with hashed passwords</li>
+        <li>Student profile &amp; skills management with proficiency tracking</li>
+        <li>AI-powered career recommendation engine with confidence scoring</li>
+        <li>Personalized learning roadmap &amp; suggested courses</li>
+        <li>Resume builder and resume upload</li>
+        <li>Recommendation history and dashboard analytics</li>
+    </ul>
+
+    <h5 class="mt-4">Technology Stack</h5>
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-primary">Python</span>
+        <span class="badge bg-primary">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-info text-dark">HTML5</span>
+        <span class="badge bg-info text-dark">CSS3</span>
+        <span class="badge bg-purple" style="background:#6f42c1;">Bootstrap 5</span>
+        <span class="badge bg-warning text-dark">JavaScript</span>
+    </div>
+
+    <h5 class="mt-4">Project Purpose</h5>
+    <p>
+        This project was developed to demonstrate practical skills in full-stack web development,
+        database design, authentication, and building a simple, explainable rule-based AI system —
+        as part of an MCA final-year academic submission and portfolio piece.
+    </p>
+</div>
+
+{% endblock %}

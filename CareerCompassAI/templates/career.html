@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Career Recommendation - Career Compass AI{% endblock %}
+{% block page_title %}AI Career Recommendation{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-card mb-4">
+    <h5><i class="bi bi-robot"></i> AI-Powered Career Recommendation Engine</h5>
+    <p class="text-muted">
+        Our engine analyzes your <strong>skills &amp; proficiency</strong>, <strong>degree</strong>,
+        <strong>CGPA</strong>, and <strong>interests</strong> to recommend the careers that best fit you,
+        along with a confidence score and a personalized learning roadmap.
+    </p>
+
+    {% if not has_profile %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i>
+            Your profile is incomplete. <a href="{{ url_for('profile') }}">Complete your profile</a> for more accurate recommendations.
+        </div>
+    {% endif %}
+
+    {% if not has_skills %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i>
+            You have no skills added yet. <a href="{{ url_for('skills') }}">Add your skills</a> to generate a recommendation.
+        </div>
+    {% else %}
+        <form method="POST">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-magic"></i> Generate My Career Recommendation
+            </button>
+        </form>
+    {% endif %}
+</div>
+
+{% if recommendations %}
+    <div class="row g-4">
+        {% for rec in recommendations %}
+        <div class="col-lg-4">
+            <div class="career-result-card {% if loop.first %}best-match{% endif %}">
+                {% if loop.first %}<span class="badge bg-success mb-2">Best Match</span>{% endif %}
+                <h4>{{ rec.title }}</h4>
+                <p class="text-muted small">{{ rec.category }}</p>
+                <p>{{ rec.description }}</p>
+
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>Confidence Score</span>
+                        <strong>{{ rec.confidence }}%</strong>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar bg-success" style="width: {{ rec.confidence }}%;"></div>
+                    </div>
+                </div>
+
+                <p class="mb-1"><strong>Avg. Salary Range:</strong> {{ rec.avg_salary_range }}</p>
+
+                {% if rec.matched_skills %}
+                <p class="mb-1 mt-2"><strong>Matched Skills:</strong></p>
+                <div class="mb-2">
+                    {% for s in rec.matched_skills %}
+                        <span class="badge bg-primary-subtle text-primary-emphasis text-capitalize">{{ s }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if rec.missing_skills %}
+                <p class="mb-1"><strong>Missing Skills:</strong></p>
+                <div class="mb-2">
+                    {% for s in rec.missing_skills %}
+                        <span class="badge bg-danger-subtle text-danger-emphasis text-capitalize">{{ s }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if loop.first %}
+                <a href="{{ url_for('roadmap') }}" class="btn btn-sm btn-outline-success mt-2">
+                    <i class="bi bi-signpost-split"></i> View Learning Roadmap
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

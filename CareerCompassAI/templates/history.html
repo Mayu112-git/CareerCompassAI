@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Recommendation History - Career Compass AI{% endblock %}
+{% block page_title %}Recommendation History{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-card">
+    <h5><i class="bi bi-clock-history"></i> Your Past Recommendations</h5>
+
+    {% if records %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Career</th>
+                        <th>Confidence</th>
+                        <th>Missing Skills</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="fw-semibold">{{ record['career_title'] }}</td>
+                        <td>
+                            <div class="progress" style="height: 10px; width: 100px;">
+                                <div class="progress-bar bg-success" style="width: {{ record['confidence_score'] }}%;"></div>
+                            </div>
+                            {{ record['confidence_score'] }}%
+                        </td>
+                        <td class="text-capitalize small">{{ record['missing_skills'] or '—' }}</td>
+                        <td class="small text-muted">{{ record['created_at'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No recommendations generated yet.</p>
+        <a href="{{ url_for('career') }}" class="btn btn-primary"><i class="bi bi-robot"></i> Get My First Recommendation</a>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Career Roadmap - Career Compass AI{% endblock %}
+{% block page_title %}Career Roadmap{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-card">
+    {% if latest %}
+        <h5><i class="bi bi-signpost-split"></i> Your Roadmap Towards: <span class="text-primary">{{ latest['career_title'] }}</span></h5>
+        <p class="text-muted">Confidence Score: <strong>{{ latest['confidence_score'] }}%</strong> &middot; Generated on {{ latest['created_at'] }}</p>
+
+        <div class="roadmap-timeline mt-4">
+            {% for step in roadmap_steps %}
+            <div class="roadmap-step">
+                <div class="roadmap-marker">{{ loop.index }}</div>
+                <div class="roadmap-text">{{ step }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <a href="{{ url_for('courses') }}" class="btn btn-outline-primary mt-3">
+            <i class="bi bi-mortarboard"></i> View Suggested Courses
+        </a>
+    {% else %}
+        <p class="text-muted">You don't have a career roadmap yet. Generate a recommendation first.</p>
+        <a href="{{ url_for('career') }}" class="btn btn-primary"><i class="bi bi-robot"></i> Get My Recommendation</a>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Recommended Courses - Career Compass AI{% endblock %}
+{% block page_title %}Recommended Courses{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-card">
+    <h5><i class="bi bi-mortarboard"></i> Suggested Courses</h5>
+    {% if latest %}
+        <p class="text-muted">Based on the skill gaps for <strong>{{ latest['career_title'] }}</strong></p>
+    {% else %}
+        <p class="text-muted">Based on your currently added skills</p>
+    {% endif %}
+
+    {% if courses %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Course</th>
+                        <th>Provider</th>
+                        <th>Level</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td class="text-capitalize">{{ course.skill }}</td>
+                        <td>{{ course.title }}</td>
+                        <td>{{ course.provider }}</td>
+                        <td><span class="badge bg-secondary">{{ course.level }}</span></td>
+                        <td><a href="{{ course.url }}" target="_blank" rel="noopener">Visit <i class="bi bi-box-arrow-up-right"></i></a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">Add some skills or generate a career recommendation to see suggested courses here.</p>
+        <a href="{{ url_for('skills') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Skills</a>
+    {% endif %}
+</div>
+
+{% endblock %}
